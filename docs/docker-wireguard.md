@@ -59,7 +59,7 @@ services:
     restart: unless-stopped
 
   wireguard-exporter:
-    image: ghcr.io/pessom/wireguard-exporter:0.3.2
+    image: ghcr.io/pessom/wireguard-exporter:0.3.3
     network_mode: service:wireguard
     depends_on:
       - wireguard
@@ -155,7 +155,7 @@ services:
       - "127.0.0.1:9586:9586/tcp"   # wireguard-exporter
 
   wireguard-exporter:
-    image: ghcr.io/pessom/wireguard-exporter:0.3.2
+    image: ghcr.io/pessom/wireguard-exporter:0.3.3
     network_mode: service:wg-easy
     depends_on:
       - wg-easy

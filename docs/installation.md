@@ -24,7 +24,7 @@ binary (`/usr/bin/wireguard_exporter`), the same hardened systemd unit as
 and the flags file `/etc/default/wireguard_exporter`.
 
 ```sh
-VERSION=0.3.2
+VERSION=0.3.3
 BASE=https://github.com/pessom/wireguard-exporter/releases/download/v$VERSION
 
 # Debian, Ubuntu (amd64 or arm64)
@@ -61,7 +61,7 @@ curl -s localhost:9586/metrics | head
 ## Binary + systemd
 
 ```sh
-VERSION=0.3.2 ARCH=amd64   # or arm64
+VERSION=0.3.3 ARCH=amd64   # or arm64
 curl -fsSLO https://github.com/pessom/wireguard-exporter/releases/download/v$VERSION/wireguard_exporter-$VERSION.linux-$ARCH.tar.gz
 curl -fsSL  https://github.com/pessom/wireguard-exporter/releases/download/v$VERSION/sha256sums.txt | sha256sum -c --ignore-missing
 tar -xzf wireguard_exporter-$VERSION.linux-$ARCH.tar.gz
@@ -109,7 +109,7 @@ docker run -d --name wireguard-exporter --restart unless-stopped \
   --cap-drop ALL --cap-add NET_ADMIN \
   --security-opt no-new-privileges \
   --read-only \
-  ghcr.io/pessom/wireguard-exporter:0.3.2
+  ghcr.io/pessom/wireguard-exporter:0.3.3
 ```
 
 - **nerdctl** and **Podman** take exactly the same flags
@@ -127,7 +127,7 @@ docker run -d --name wireguard-exporter --restart unless-stopped \
 
   ```sh
   docker run ... -v /etc/wireguard_exporter:/etc/wireguard_exporter:ro \
-    ghcr.io/pessom/wireguard-exporter:0.3.2 \
+    ghcr.io/pessom/wireguard-exporter:0.3.3 \
     --wireguard.peer-names-file /etc/wireguard_exporter/peers.yml
   ```
 
@@ -159,7 +159,7 @@ Pod Security Standards, so the namespace must be `privileged`:
 kubectl create namespace wireguard-exporter
 kubectl label namespace wireguard-exporter pod-security.kubernetes.io/enforce=privileged
 helm install wireguard-exporter oci://ghcr.io/pessom/charts/wireguard-exporter \
-  --version 0.3.2 --namespace wireguard-exporter \
+  --version 0.3.3 --namespace wireguard-exporter \
   --set serviceMonitor.enabled=true
 ```
 
