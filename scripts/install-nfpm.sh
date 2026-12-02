@@ -9,7 +9,8 @@ ASSET="nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz"
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-curl -fsSL -o "$TMP/$ASSET" \
+# Retry: GitHub release downloads occasionally fail with transient errors.
+curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 -o "$TMP/$ASSET" \
     "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/${ASSET}"
 echo "${NFPM_SHA256}  $TMP/$ASSET" | sha256sum -c -
 tar -xzf "$TMP/$ASSET" -C "$TMP" nfpm
