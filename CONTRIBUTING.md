@@ -51,7 +51,11 @@ schedule.
   RustSec advisories, allowed licenses, duplicate crates and sources. CI runs
   it on every PR and weekly; locally: `cargo deny check`.
 - Dependabot bumps direct crates (weekly), GitHub Actions and the Rust
-  toolchain (monthly), skipping releases younger than 7 days.
+  toolchain (monthly), skipping releases younger than 14 days.
+- Dependabot PRs with patch and minor updates are merged automatically once
+  all required checks pass (`dependabot-automerge.yml`, ruleset on `main`).
+  Major updates and Rust toolchain bumps get a comment and wait for manual
+  review.
 - The `cargo update` workflow refreshes transitive dependencies in
   `Cargo.lock` monthly. It runs the full CI first and opens a PR only if it
   passes; that PR shows no checks (close and reopen it to run CI).
