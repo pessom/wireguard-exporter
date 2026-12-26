@@ -3,7 +3,8 @@ name: Dependabot auto-merge
 # Enables GitHub auto-merge on Dependabot PRs with patch and minor updates.
 # The PR is merged only after all required status checks pass (ruleset on
 # main). Major updates and Rust toolchain bumps (rust-version in Cargo.toml
-# must be bumped by hand) are left for manual review.
+# must be bumped by hand) are left for manual review. fetch-metadata reports
+# the toolchain ecosystem as "rust_toolchain".
 
 on: pull_request
 
@@ -22,7 +23,7 @@ jobs:
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
       - name: Enable auto-merge
         if: >-
-          steps.meta.outputs.package-ecosystem != 'rust-toolchain' &&
+          steps.meta.outputs.package-ecosystem != 'rust_toolchain' &&
           steps.meta.outputs.update-type != 'version-update:semver-major'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -30,7 +31,7 @@ jobs:
         run: gh pr merge --auto --squash "$PR_URL"
       - name: Ask for manual review
         if: >-
-          steps.meta.outputs.package-ecosystem == 'rust-toolchain' ||
+          steps.meta.outputs.package-ecosystem == 'rust_toolchain' ||
           steps.meta.outputs.update-type == 'version-update:semver-major'
         env:
           GH_TOKEN: ${{ github.token }}
